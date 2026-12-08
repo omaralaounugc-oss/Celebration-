@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>احتفال اليوم</title>
+<meta name="claude:search" content="صفحة تصويت عربية لتنظيم احتفال في حلقة اليوم. يختار الزائر دولته (سوريا أو السعودية أو أي دولة أخرى مثل السودان) ثم مدينته، ثم يصوّت على وقت الاحتفال والفعاليات والأغاني، ويمكنه إضافة فعالية أو أغنية برابط يوتيوب. تصميم ناعم بألوان خضراء وردية. وفيه تبويب «تفاصيل» يشرح قصة عيد التحرير السوري واليوم الوطني السعودي ويوم التأسيس.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#eaf6ee;--bg2:#fff4ef;--card:rgba(255,255,255,.88);--tx:#1d2a22;--mu:#66756b;--bd:#e3ebe5;--ac:#1f8f57;--ac2:#e5f5ec;--warm:#ff8a65;--sh:0 8px 24px rgba(31,143,87,.10);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#0f1a14;--bg2:#1a1414;--card:rgba(30,40,34,.9);--tx:#eef5ef;--mu:#9db0a2;--bd:#2d3b33;--ac:#3cc17c;--ac2:#1d3026;--sh:0 8px 24px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg1:#0f1a14;--bg2:#1a1414;--card:rgba(30,40,34,.9);--tx:#eef5ef;--mu:#9db0a2;--bd:#2d3b33;--ac:#3cc17c;--ac2:#1d3026;--sh:0 8px 24px rgba(0,0,0,.35)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg1)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--tx);font-family:"Tajawal","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.7;background:linear-gradient(160deg,var(--bg1),var(--bg2))}
+main{max-width:620px;margin:0 auto;padding:18px 16px 40px}
+.hero{text-align:center;padding:10px 0 4px}
+.hero .fl{display:flex;justify-content:center;gap:10px;margin-bottom:6px;font-size:2rem}
+h1{font-size:1.7rem;font-weight:800;margin:0}
+.sub{color:var(--mu);margin:2px 0 14px}
+.card{background:var(--card);backdrop-filter:blur(6px);border:1px solid var(--bd);border-radius:24px;padding:18px;margin-bottom:16px;box-shadow:var(--sh);animation:up .4s ease both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card h2{font-size:1.15rem;font-weight:800;margin:0 0 12px}
+.flags{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.flagbtn{background:#fff;border:2px solid transparent;border-radius:22px;padding:12px;cursor:pointer;color:#1d2a22;font:inherit;font-weight:800;font-size:1.15rem;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:var(--sh);transition:.2s}
+.flagbtn svg{width:100%;height:auto;border-radius:12px}
+.flagbtn:active,.flagbtn:hover{border-color:var(--ac);transform:translateY(-2px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--bd);background:transparent;color:var(--tx);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer;transition:.15s}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.big{font-size:1.2rem;font-weight:800}
+.note{background:var(--ac2);border-radius:16px;padding:12px 14px;margin-top:12px}
+.note b{color:var(--ac)}
+.row{display:flex;gap:8px;align-items:center}
+input[type=text],select{flex:1;min-width:0;border:1.5px solid var(--bd);background:transparent;color:var(--tx);border-radius:14px;padding:10px 14px;font:inherit}
+select option{color:#000}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:14px;padding:10px 18px;font:inherit;font-weight:800;cursor:pointer}
+.link{background:none;border:0;color:var(--ac);cursor:pointer;font:inherit;padding:0;font-weight:500}
+.bar{position:relative;border:1.5px solid var(--bd);border-radius:16px;padding:11px 14px;margin-bottom:8px;cursor:pointer;overflow:hidden;background:transparent;color:var(--tx);width:100%;text-align:right;font:inherit;display:block;transition:.15s}
+.bar.on{border-color:var(--ac);background:var(--ac2)}
+.bar i{position:absolute;inset:0 0 0 auto;background:var(--ac2);opacity:.9;z-index:0;transition:width .4s}
+.bar span{position:relative;z-index:1;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.cnt{font-weight:800;color:var(--ac);white-space:nowrap}
+.tag{font-size:.85rem;color:var(--mu)}
+.tag a{color:var(--ac)}
+.msg{border-radius:16px;padding:10px 14px;margin:0 0 14px;background:var(--ac2)}
+.msg.err{background:#fde8e4;color:#8a2a18}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.stat{display:flex;gap:8px;justify-content:center;margin:0 0 16px;flex-wrap:wrap}
+.stat div{background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:3px 14px;font-weight:700;font-size:.95rem}
+.mini{display:inline-block;width:40px;vertical-align:middle;margin-left:6px}
+.mini svg{width:100%;height:auto;border-radius:5px;display:block}
+.sec{margin:14px 0 6px;font-weight:800;color:var(--warm);font-size:.95rem}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:8px;justify-content:center;padding:8px 0;margin:-6px 0 6px;background:linear-gradient(var(--bg1),transparent)}
+.tabs button{border:1.5px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:8px 22px;font:inherit;font-weight:800;cursor:pointer}
+.tabs button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.det h3{margin:0 0 8px;font-size:1.08rem;color:var(--ac);font-weight:800}
+.det p{margin:0 0 10px}
+.festbtn{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:right;border:1.5px solid var(--bd);background:transparent;color:var(--tx);border-radius:18px;padding:14px 16px;margin-bottom:10px;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;transition:.15s}
+.festbtn small{display:block;font-weight:400;color:var(--mu);font-size:.85rem}
+.festbtn.on{border-color:var(--ac);background:var(--ac2)}
+.festbtn:active{transform:scale(.98)}
+</style>
+</head>
+<body>
+<main>
+<div class="tabs"><button id="t1" onclick="setTab('vote')">🗳️ التصويت</button><button id="t2" onclick="setTab('details')">📖 تفاصيل</button></div>
+<div class="hero"><div class="fl">🇸🇾 🎉 🇸🇦</div><h1>احتفال اليوم</h1><p class="sub">اختر معنا كيف نحتفل في الحلقة 💚</p></div>
+<div class="stat" id="stat"></div>
+<div id="app"><div class="card">جاري التحميل…</div></div>
+</main>
+<script>
+const CITIES={
+ sy:["دمشق","حلب","حمص","حماة","اللاذقية","طرطوس","إدلب","دير الزور","الرقة","الحسكة","درعا","السويداء","القنيطرة"],
+ sa:["الرياض","جدة","مكة المكرمة","المدينة المنورة","الدمام","الخبر","الظهران","الطائف","بريدة","تبوك","أبها","حائل","جازان","نجران","الجبيل","ينبع"],
+ sd:["الخرطوم","أم درمان","بحري","بورتسودان","كسلا","ود مدني","الأبيض","عطبرة","القضارف"]
+};
+const RAW="sy:سوريا:3;sa:السعودية:3;sd:السودان:2;eg:مصر:2;jo:الأردن:3;lb:لبنان:2;iq:العراق:3;ps:فلسطين:2;kw:الكويت:3;ae:الإمارات:4;qa:قطر:3;bh:البحرين:3;om:عُمان:4;ye:اليمن:3;ly:ليبيا:2;tn:تونس:1;dz:الجزائر:1;ma:المغرب:1;mr:موريتانيا:0;so:الصومال:3;dj:جيبوتي:3;km:جزر القمر:3;tr:تركيا:3;ir:إيران:3.5;af:أفغانستان:4.5;pk:باكستان:5;in:الهند:5.5;bd:بنغلاديش:6;lk:سريلانكا:5.5;np:نيبال:5.75;bt:بوتان:6;mv:جزر المالديف:5;cn:الصين:8;jp:اليابان:9;kr:كوريا الجنوبية:9;kp:كوريا الشمالية:9;mn:منغوليا:8;tw:تايوان:8;hk:هونغ كونغ:8;sg:سنغافورة:8;my:ماليزيا:8;th:تايلاند:7;vn:فيتنام:7;kh:كمبوديا:7;la:لاوس:7;mm:ميانمار:6.5;id:إندونيسيا:7;ph:الفلبين:8;bn:بروناي:8;tl:تيمور الشرقية:9;au:أستراليا:11;nz:نيوزيلندا:13;fj:فيجي:12;pg:بابوا غينيا الجديدة:10;ws:ساموا:13;to:تونغا:13;vu:فانواتو:11;sb:جزر سليمان:11;ru:روسيا:3;ua:أوكرانيا:2;by:بيلاروسيا:3;pl:بولندا:1;de:ألمانيا:1;fr:فرنسا:1;es:إسبانيا:1;it:إيطاليا:1;pt:البرتغال:0;gb:بريطانيا:0;ie:أيرلندا:0;nl:هولندا:1;be:بلجيكا:1;lu:لوكسمبورغ:1;ch:سويسرا:1;at:النمسا:1;se:السويد:1;no:النرويج:1;dk:الدنمارك:1;fi:فنلندا:2;is:آيسلندا:0;ee:إستونيا:2;lv:لاتفيا:2;lt:ليتوانيا:2;cz:التشيك:1;sk:سلوفاكيا:1;hu:المجر:1;ro:رومانيا:2;bg:بلغاريا:2;gr:اليونان:2;cy:قبرص:2;mt:مالطا:1;hr:كرواتيا:1;si:سلوفينيا:1;ba:البوسنة والهرسك:1;rs:صربيا:1;me:الجبل الأسود:1;mk:مقدونيا الشمالية:1;al:ألبانيا:1;xk:كوسوفو:1;md:مولدوفا:2;ad:أندورا:1;mc:موناكو:1;sm:سان مارينو:1;va:الفاتيكان:1;li:ليختنشتاين:1;ge:جورجيا:4;am:أرمينيا:4;az:أذربيجان:4;kz:كازاخستان:5;uz:أوزبكستان:5;tm:تركمانستان:5;kg:قيرغيزستان:6;tj:طاجيكستان:5;us:الولايات المتحدة:-5;ca:كندا:-5;mx:المكسيك:-6;gt:غواتيمالا:-6;bz:بليز:-6;sv:السلفادور:-6;hn:هندوراس:-6;ni:نيكاراغوا:-6;cr:كوستاريكا:-6;pa:بنما:-5;cu:كوبا:-5;jm:جامايكا:-5;ht:هايتي:-5;do:جمهورية الدومينيكان:-4;bs:جزر البهاما:-5;tt:ترينيداد وتوباغو:-4;bb:بربادوس:-4;ag:أنتيغوا وبربودا:-4;dm:دومينيكا:-4;gd:غرينادا:-4;kn:سانت كيتس ونيفيس:-4;lc:سانت لوسيا:-4;vc:سانت فينسنت والغرينادين:-4;co:كولومبيا:-5;ve:فنزويلا:-4;ec:الإكوادور:-5;pe:بيرو:-5;bo:بوليفيا:-4;cl:تشيلي:-3;ar:الأرجنتين:-3;uy:أوروغواي:-3;py:باراغواي:-3;br:البرازيل:-3;gy:غيانا:-4;sr:سورينام:-3;ng:نيجيريا:1;gh:غانا:0;ci:ساحل العاج:0;sn:السنغال:0;ml:مالي:0;bf:بوركينا فاسو:0;ne:النيجر:1;td:تشاد:1;cm:الكاميرون:1;cf:أفريقيا الوسطى:1;cg:الكونغو:1;cd:الكونغو الديمقراطية:1;ga:الغابون:1;gq:غينيا الاستوائية:1;ao:أنغولا:1;et:إثيوبيا:3;er:إريتريا:3;ke:كينيا:3;ug:أوغندا:3;tz:تنزانيا:3;rw:رواندا:2;bi:بوروندي:2;ss:جنوب السودان:2;za:جنوب أفريقيا:2;zw:زيمبابوي:2;zm:زامبيا:2;mw:ملاوي:2;mz:موزمبيق:2;bw:بوتسوانا:2;na:ناميبيا:2;ls:ليسوتو:2;sz:إسواتيني:2;mg:مدغشقر:3;mu:موريشيوس:4;sc:سيشل:4;gm:غامبيا:0;gn:غينيا:0;gw:غينيا بيساو:0;sl:سيراليون:0;lr:ليبيريا:0;tg:توغو:0;bj:بنين:1;cv:الرأس الأخضر:-1;st:ساو تومي وبرينسيب:0";
+const C={};RAW.split(";").forEach(x=>{const[k,n,o]=x.split(":");C[k]=[n,String.fromCodePoint(...[...k.toUpperCase()].map(c=>127397+c.charCodeAt(0))),+o]});
+C.xx=["دولة أخرى","🌍",null];
+const TIMES=[[19,0],[19,30],[20,0],[20,30],[21,0],[21,30],[22,0]];
+let tab="vote",dsel="sy",db=null,uid=null,me={country:"",cname:"",city:"",time:"",event:"",fest:"",songs:[]},votes=[],events=[],songs=[],loaded=false,msg="",editing=null,customCity=false,more=false;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const star=(cx,cy,r)=>{let p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.4:r;p.push((cx+rr*Math.cos(a)).toFixed(1)+","+(cy+rr*Math.sin(a)).toFixed(1))}return `<polygon points="${p.join(" ")}" fill="#ce1126"/>`};
+const FLAG={
+ sy:`<svg viewBox="0 0 90 60" aria-label="علم سوريا"><rect width="90" height="20" fill="#007a3d"/><rect y="20" width="90" height="20" fill="#fff"/><rect y="40" width="90" height="20" fill="#000"/>${star(25,30,6)}${star(45,30,6)}${star(65,30,6)}</svg>`,
+ sa:`<svg viewBox="0 0 90 60" aria-label="علم السعودية"><rect width="90" height="60" fill="#006c35"/><text x="45" y="26" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="700" font-family="Tahoma,serif">لا إله إلا الله محمد رسول الله</text><path d="M18 40 H72" stroke="#fff" stroke-width="2.2"/><path d="M72 40 l-5 -2.5 v5z M18 37 v6" stroke="#fff" stroke-width="2" fill="#fff"/></svg>`
+};
+const cn=()=>me.country==="xx"?(me.cname||"بلدك"):(C[me.country]||["",""])[0];
+const offOf=()=>{const o=C[me.country]&&C[me.country][2];return o==null?-new Date().getTimezoneOffset()/60:o};
+function fmt(h,m,o){const t=h*60+m+(o-3)*60,d=new Date(Date.UTC(2026,11,8,0,t));return new Intl.DateTimeFormat("ar-SA-u-nu-latn",{hour:"numeric",minute:"2-digit",hour12:true,timeZone:"UTC"}).format(d)+(t>=1440?" (غداً)":t<0?" (أمس)":"")}
+const nz=x=>String(x).toLowerCase().replace(/[\u064B-\u0652\u0640\s]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
+const norm=s=>String(s).toLowerCase().replace(/[\u064B-\u0652\u0640\s]/g,"");
+function ytId(u){const m=String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([A-Za-z0-9_-]{11})/);return m?m[1]:""}
+function key(title,yt){if(yt)return"yt-"+yt;let h=5381;for(const c of norm(title))h=((h<<5)+h+c.charCodeAt(0))>>>0;return"t-"+h.toString(36)}
+function count(f){const o={};votes.forEach(v=>{const x=v[f];(Array.isArray(x)?x:[x]).forEach(k=>{if(k)o[k]=(o[k]||0)+1})});return o}
+async function save(){render();if(!db||!uid)return;try{await db.doc("votes/"+uid).set({...me,updatedAt:Date.now()})}catch(e){msg="تعذر حفظ التصويت: "+(e.message||e);render()}}
+function items(list,counts,sel,fn,multi){
+ const t=Math.max(1,votes.length);
+ return [...list].sort((x,y)=>(counts[y.id]||0)-(counts[x.id]||0)).map(e=>{const n=counts[e.id]||0;
+  return `<div><button class="bar ${sel(e.id)?"on":""}" onclick="${fn}('${e.id}')"><i style="width:${n/t*100}%"></i><span><b>${sel(e.id)?"✓ ":""}${esc(e.title)}${e.artist?` <span class="tag">· ${esc(e.artist)}</span>`:""}</b><b class="cnt">${n}</b></span></button>${e.yt?`<div class="tag" style="margin:-3px 6px 8px"><a href="https://www.youtube.com/watch?v=${esc(e.yt)}" target="_blank" rel="noopener">▶ افتح على يوتيوب</a></div>`:""}</div>`}).join("");
+}
+function render(){
+ const g=c=>votes.filter(v=>v.country===c).length,oth=votes.length-g("sy")-g("sa");
+ $("#stat").innerHTML=`<div>🇸🇾 ${g("sy")}</div><div>🇸🇦 ${g("sa")}</div>`+(oth>0?`<div>🌍 ${oth}</div>`:"");
+ $("#t1").classList.toggle("on",tab==="vote");$("#t2").classList.toggle("on",tab==="details");
+ if(tab==="details"){$("#app").innerHTML=details();return}
+ let h=msg?`<div class="msg ${/تعذر/.test(msg)?"err":""}">${esc(msg)}</div>`:"";
+ if(!db&&loaded)h+=`<div class="msg err">التصويت المشترك غير متاح لك حالياً، تأكد أنك مسجل دخول.</div>`;
+ if(me.fest&&editing!=="fest")h+=festPill();
+ if(!me.fest||editing==="fest"){h+=festCard(count("fest"))}else if(!me.country||editing==="country"){
+  h+=`<div class="card"><h2>من وين أنت؟</h2><div class="flags">`+["sy","sa"].map(c=>`<button class="flagbtn" onclick="setCountry('${c}')">${FLAG[c]}<span>${C[c][0]}</span></button>`).join("")+`</div><div style="margin-top:14px"><button class="chip ${more?"on":""}" onclick="more=!more;render()">🌍 دولة ثانية</button></div>`+(more?`<div class="row" style="margin-top:10px"><input type="text" id="cq1" autocomplete="off" placeholder="اكتب أول حرف من اسم دولتك…" oninput="sugC()"></div><div class="chips" id="cs" style="margin-top:10px"></div>`:"")+`</div>`;
+ }else if(me.country==="xx"&&!me.cname){
+  h+=`<div class="card"><h2>اكتب اسم دولتك</h2><div class="row"><input type="text" id="cc" maxlength="40" placeholder="مثل: كندا"><button class="btn" onclick="setCname()">تأكيد</button></div></div>`;
+ }else if(!me.city||editing==="city"){
+  h+=`<div class="card"><div class="top"><h2 class="big">أي مدينة في ${esc(cn())}؟</h2><button class="link" onclick="editing='country';render()">غيّر الدولة</button></div><div class="row"><input type="text" id="cq2" autocomplete="off" maxlength="40" placeholder="اكتب اسم مدينتك وبنقترح لك…" oninput="sugCity()"><button class="btn" onclick="setCity($('#cq2').value.trim())">تأكيد</button></div><div class="chips" id="cs" style="margin-top:12px"></div></div>`;
+ }else{
+  const o=offOf(),tc=count("time"),ec=count("event"),sc=count("songs"),d=o-3;
+  const diff=d===0?`توقيتك نفس توقيت الرياض، ما في فرق 👌`:`توقيت ${esc(cn())} ${d>0?"أسبق":"أبطأ"} من الرياض بـ ${Math.abs(d)} ${Math.abs(d)===1?"ساعة":"ساعات"}، وراح نعرض لك وقتك بجانب وقت الرياض.`;
+  h+=`<div class="card"><div class="top"><div>${FLAG[me.country]?`<span class="mini">${FLAG[me.country]}</span>`:(C[me.country][1]+" ")}<b>${esc(me.city)}، ${esc(cn())}</b></div><div><button class="link" onclick="editing='city';render()">المدينة</button> · <button class="link" onclick="editing='country';render()">الدولة</button> · <button class="link" onclick="editing='fest';render()">الاحتفال</button></div></div>
+  <div class="note">⏰ الاحتفال بتوقيت <b>السعودية (الرياض)</b> تحديداً.<br><span class="tag">${diff}${me.country==="xx"?" (نستخدم توقيت جهازك)":""}</span></div></div>`;
+  h+=`<div class="card"><h2>🕢 متى تبغى الاحتفال؟ <span class="tag">(اختياري)</span></h2>`+TIMES.map(([a,b])=>{const k=a+":"+String(b).padStart(2,"0"),n=tc[k]||0,t=Math.max(1,votes.length);return `<button class="bar ${me.time===k?"on":""}" onclick="pickTime('${k}')"><i style="width:${n/t*100}%"></i><span><b>${me.time===k?"✓ ":""}${fmt(a,b,3)} <span class="tag">الرياض</span></b><span class="tag">${d?`عندك ${fmt(a,b,o)} · `:""}<b class="cnt">${n}</b></span></span></button>`}).join("")+(me.time?`<button class="link" onclick="pickTime('')">إلغاء اختيار الوقت</button>`:"")+`<p class="tag" style="margin:8px 0 0">تقدر تغيّر اختيارك متى ما تبغى، لكن تصويتك واحد.</p></div>`;
+  h+=`<div class="card"><h2>🎊 فعاليات الاحتفال</h2>`+(events.length?items(events,ec,id=>me.event===id,"pickEvent"):`<p class="tag">ما في فعاليات بعد.</p>`)+`</div>`;
+  h+=`<div class="card"><h2>🎵 الأغاني</h2><p class="tag" style="margin:-6px 0 10px">اختر الأغاني اللي تبيها (${me.songs.length} مختارة)، وإذا كتبت حرف نقترح لك أغاني موجودة.</p>`+(songs.length?items(songs,sc,id=>me.songs.includes(id),"pickSong"):`<p class="tag">ما في أغاني بعد.</p>`)+`<div class="sec">أضف أغنية</div><div class="row" style="margin-bottom:6px"><input type="text" id="sy" dir="ltr" autocomplete="off" oninput="chkY()" placeholder="الصق رابط يوتيوب (اختياري)"></div><div class="tag" id="sv" style="margin-bottom:8px"></div><div class="row" style="margin-bottom:8px"><input type="text" id="st" maxlength="80" autocomplete="off" oninput="sugS()" placeholder="اسم الأغنية"><input type="text" id="sa" maxlength="50" placeholder="الفنان (اختياري)"></div><div class="chips" id="ss" style="margin-bottom:8px"></div><button class="btn" style="width:100%" onclick="addItem('songs','s')">إضافة وتصويت لها</button><p class="tag" style="margin:8px 0 0">أي أغنية تضيفها تظهر لكل المستخدمين ويقدرون يصوتون لها.</p></div>`;
+ }
+ const keep={};document.querySelectorAll("#app input").forEach(i=>keep[i.id]=i.value);const fo=document.activeElement&&document.activeElement.id;
+ $("#app").innerHTML=h;
+ document.querySelectorAll("#app input").forEach(i=>{if(keep[i.id]!=null)i.value=keep[i.id]});
+ if(fo){const e=document.getElementById(fo);if(e&&e.tagName==="INPUT")e.focus()}
+ if($("#cq1"))sugC();if($("#cq2"))sugCity();if($("#ss"))sugS();if($("#sv"))chkY();
+}
+function setCountry(c){if(me.country!==c){me.country=c;me.cname="";me.city=""}editing=null;customCity=false;msg="";c==="xx"?render():save()}
+function setCname(){const v=$("#cc").value.trim();if(!v)return;me.cname=v;render()}
+function setCity(c){if(!c)return;me.city=c;editing=null;customCity=false;msg="";save()}
+function pickTime(k){me.time=me.time===k?"":k;msg="";save()}
+function pickEvent(id){me.event=me.event===id?"":id;msg="";save()}
+function pickSong(id){const i=me.songs.indexOf(id);if(i>=0)me.songs.splice(i,1);else me.songs.push(id);msg="";save()}
+async function addItem(coll,p){
+ const title=$("#"+p+"t").value.trim(),url=$("#"+p+"y").value.trim(),yt=url?ytId(url):"",artist=p==="s"?$("#sa").value.trim():"";
+ if(!title){msg=url?"اكتب اسم الأغنية: افتح الفيديو وانسخ اسمه.":"اكتب اسم الأغنية أولاً.";return render()}
+ if(url&&!yt){msg="رابط يوتيوب غير صحيح، تأكد منه أو اتركه فاضي.";return render()}
+ if(!db){msg="تعذر الحفظ الآن.";return render()}
+ const list=coll==="events"?events:songs,id0=key(title,yt);
+ let ex=list.find(x=>x.id===id0||norm(x.title)===norm(title)||(yt&&x.yt===yt));
+ try{
+  if(!ex){await db.doc(coll+"/"+id0).set({title,artist,yt,by:uid,at:Date.now()});ex={id:id0};msg="تمت الإضافة وتم التصويت لها ✅"}
+  else msg="هذا الخيار موجود مسبقاً، وتم التصويت له بدل ما نكرره ✅";
+  if(coll==="events")me.event=ex.id;else if(!me.songs.includes(ex.id))me.songs.push(ex.id)
+  ["st","sa","sy"].forEach(i=>{const e=document.getElementById(i);if(e)e.value=""});
+  await save();
+ }catch(e){msg="تعذر الحفظ: "+(e.message||e);render()}
+}
+
+const DET={
+sy:{t:"🇸🇾 عيد التحرير السوري — 8 ديسمبر",d:"ذكرى سقوط حكم عائلة الأسد في 8 ديسمبر 2024",i:"هو اليوم الذي دخلت فيه فصائل المعارضة دمشق فجراً وأُعلن فرار بشار الأسد، فانتهى حكم عائلته الذي استمر أكثر من 50 عاماً، وهو أيضاً اليوم الذي فُتحت فيه أبواب السجون. فرحٌ كبير، لكنه ممزوج بوجع مئات الآلاف ممن قُتلوا أو اختفوا. ولهذا تبدأ القصة من بعيد.",p:[
+["1) الجذور: 1970 – 2010",["في نوفمبر 1970 استولى حافظ الأسد على السلطة بانقلاب داخل حزب البعث، وحكم حتى وفاته في يونيو 2000، ثم ورث ابنه بشار الرئاسة في العام نفسه بعد تعديل الدستور لخفض سن الترشح. وظلّت البلاد تحت حالة الطوارئ من 1963 حتى 2011، وكانت أجهزة المخابرات تعتقل الناس بلا محاكمات عادلة.","في فبراير 1982 اقتحم النظام مدينة حماة لسحق تمرد مسلح للإخوان المسلمين، وقُتل في الحملة آلاف المدنيين، وتتراوح التقديرات بين عشرة آلاف وأربعين ألفاً. وظل الحديث عن المجزرة ممنوعاً عقوداً، وبقي الخوف جزءاً من الحياة اليومية."]],
+["2) الشرارة: درعا، مارس 2011",["بعد ثورتي تونس ومصر، كتب فتيان وأطفال في درعا (تذكر الروايات أن أعمارهم بين 10 و15 تقريباً) عبارات ضد النظام على جدار مدرستهم، فاعتُقلوا وقيل إنهم تعرضوا للتعذيب. وذهب وجهاء المدينة يطلبون الإفراج عنهم، فقوبلوا بالرفض والإهانة بحسب روايات الأهالي.","في 18 مارس 2011، «جمعة الكرامة»، خرج الناس من المسجد العمري في درعا يهتفون للحرية، فأطلقت قوات الأمن النار وسقط أول القتلى. ومن يومها اشتعلت المظاهرات في المدن والقرى، وكان الهتاف الأشهر «سلمية، سلمية»."]],
+["3) من الاحتجاج إلى الحرب",["واجه النظام المظاهرات بالرصاص والاعتقالات الواسعة، وانشق جنود وضباط في صيف 2011 وشكّلوا «الجيش السوري الحر»، فتحوّل الصراع تدريجياً إلى حرب مسلحة. ودخلت أطراف خارجية: إيران وحزب الله، ثم روسيا بتدخلها الجوي في سبتمبر 2015، وظهرت تنظيمات متطرفة أبرزها «داعش» من 2013.","ومن أقسى المحطات: حصار المدن وقصف الأحياء بالبراميل المتفجرة، والهجوم الكيماوي على الغوطة في 21 أغسطس 2013 الذي قُدّر ضحاياه بين مئات وأكثر من ألف، وسقوط شرق حلب في ديسمبر 2016 بعد حصار طويل، وهجمات كيماوية لاحقة مثل خان شيخون 2017 ودوما 2018."]],
+["4) الثمن الإنساني",["وثّقت الأمم المتحدة مقتل أكثر من 306 آلاف مدني بين 2011 و2021، وتقديرات جهات أخرى لإجمالي القتلى أعلى من ذلك. ونزح نحو سبعة ملايين داخل البلاد، ولجأ أكثر من ستة ملايين إلى الخارج.","وكان ملف المعتقلين والمختفين قسراً من أوجع الملفات: عشرات الآلاف، وتقدّرهم منظمات حقوقية بأكثر من مئة ألف. وفي 2014 هرّب منشق عُرف باسم «قيصر» عشرات آلاف الصور لجثث معتقلين قضوا تحت التعذيب. وعن سجن صيدنايا العسكري قدّرت «العفو الدولية» عام 2017 أن بين 5 آلاف و13 ألفاً أُعدموا فيه بين 2011 و2015، ووصفته بـ«المسلخ البشري»."]],
+["5) «ردع العدوان»: 11 يوماً غيّرت كل شيء",["<b>27 نوفمبر 2024:</b> أطلقت هيئة تحرير الشام وفصائل متحالفة معها عملية «ردع العدوان» من ريف إدلب باتجاه ريف حلب.","<b>29–30 نوفمبر:</b> انسحبت قوات النظام من حلب، ورُفع العلم فوق قلعتها وسيطرت الفصائل على المطار.","<b>1–5 ديسمبر:</b> ردّ النظام بقصف روسي وهجمات مضادة محدودة، لكن الجيش انسحب من مدينة حماة في 5 ديسمبر.","<b>6–7 ديسمبر:</b> سقطت حمص ليلة 7–8 ديسمبر، فانقطع الطريق بين دمشق والساحل، وتحركت فصائل أخرى من الجنوب، وخرجت مظاهرات في ريف دمشق.","<b>8 ديسمبر:</b> قرابة السادسة صباحاً أعلنت الفصائل تحرير دمشق وأن الأسد غادر البلاد، وانتهى به الأمر في موسكو حيث مُنح اللجوء."]],
+["6) ليلة 8 ديسمبر",["خرج الناس إلى الشوارع يهتفون ويمزقون صور الأسد وتماثيل أبيه، وهرع آلاف الأهالي إلى سجن صيدنايا والفروع الأمنية يبحثون عن أحبتهم المختفين منذ سنين. أُفرج عن آلاف المعتقلين، لكن كثيرين لم يجدوا من يبحثون عنه، وبدأ الكشف عن مقابر جماعية قرب دمشق في 17 ديسمبر 2024.","وفي 13 ديسمبر احتشد عشرات الآلاف في الجامع الأموي بدمشق احتفالاً. ومنذ ذلك الحين تقود الإدارة الجديدة بقيادة أحمد الشرع المرحلة الانتقالية."]],
+["7) من «يوم السقوط» إلى «عيد التحرير»",["في الذكرى الأولى (8 ديسمبر 2025) أُقيمت احتفالات شعبية ورسمية امتدت من 5 إلى 8 ديسمبر تحت شعار «لنكمّل الحكاية»، مع عروض عسكرية في دمشق وحلب واللاذقية. واليوم 8 ديسمبر 2026 هو الذكرى الثانية، ويسميها كثير من السوريين «عيد التحرير».","هي مناسبة يجتمع فيها الفرح بسقوط الظلم مع الحزن على الشهداء والمفقودين، والأمل بسوريا يعيش فيها الجميع بكرامة."]]]},
+san:{t:"🇸🇦 اليوم الوطني السعودي — 23 سبتمبر",d:"ذكرى توحيد المملكة وإعلان اسمها «المملكة العربية السعودية» سنة 1932",i:"في 23 سبتمبر 1932 (21 جمادى الأولى 1351هـ، الموافق الأول من الميزان) أُعلن رسمياً قيام المملكة العربية السعودية. لكن الطريق إليها استغرق ثلاثين سنة، وكان فيه نفي وحروب وخسائر.",p:[
+["1) جذور بعيدة: الدولتان الأولى والثانية",["بدأت الدولة السعودية الأولى في الدرعية عام 1727 مع الإمام محمد بن سعود. وفي 1818 سقطت الدرعية أمام حملة عثمانية مصرية بقيادة إبراهيم باشا ودُمّرت المدينة، وأُخذ آخر أئمتها عبدالله بن سعود إلى إسطنبول حيث أُعدم.","قامت الدولة الثانية على يد الإمام تركي بن عبدالله نحو 1824، ثم دبّ الخلاف بين الأبناء، وانتهت بعد معركة المليداء سنة 1891 بسيطرة آل رشيد على الرياض، فخرجت أسرة الإمام عبدالرحمن إلى المنفى ثم استقرت في الكويت."]],
+["2) 1902: ستون رجلاً والمصمك",["في يناير 1902 (شوال 1319هـ) انطلق الأمير الشاب عبدالعزيز بن عبدالرحمن من الكويت على رأس نحو ستين رجلاً من أقاربه وأنصاره، ودخل الرياض ليلاً وهاجم حصن المصمك، وقُتل عجلان عامل ابن رشيد، واستعاد المدينة. كانت هذه بداية الدولة السعودية الثالثة."]],
+["3) التوحيد: حروب طويلة",["توسّع عبدالعزيز تدريجياً: الأحساء 1913 من العثمانيين، ثم حائل 1921 التي أنهت حكم آل رشيد، ثم الحجاز. في 1924 دخلت قواته الطائف وتحدّث مؤرخون عن مقتل مئات المدنيين فيها، ثم مكة والمدينة، وسلّمت جدة في ديسمبر 1925 وغادر الشريف حسين وابنه علي.","في 8 يناير 1926 أُعلن عبدالعزيز ملكاً على الحجاز، وفي 27 يناير 1927 قامت «مملكة الحجاز ونجد وملحقاتها» وكانت لها عاصمتان: مكة والرياض."]],
+["4) ثمن الوحدة: تمرد الإخوان",["كانت جماعة «الإخوان» المقاتلة (سكان الهجر) من أهم قواته في التوسع، لكنها اعترضت لاحقاً على سياسات الدولة. وقعت معركة السبلة في مارس 1929 وانتهت بهزيمتها، واستسلم زعيمها فيصل الدويش عام 1930 وتوفي في الأسر. ومن مآسي تلك المرحلة أن رفاق الأمس تحاربوا."]],
+["5) المرسوم والإعلان",["اجتمعت لجنة من 17 شخصية في الطائف لدراسة تغيير اسم الدولة، فأوصت بـ«المملكة العربية السعودية». وصدر الأمر الملكي رقم 2716 بتاريخ 17 جمادى الأولى 1351هـ بتحويل الاسم من «مملكة الحجاز ونجد وملحقاتها».","وفي صباح الخميس 21 جمادى الأولى 1351هـ (23 سبتمبر 1932) أُعلن القرار من قصر الحميدية في مكة وقرأه الأمير فيصل، فصارت المملكة بحدودها المعروفة."]],
+["6) كيف صار عيداً وطنياً",["في عام 2005 أقرّ الملك عبدالله بن عبدالعزيز يوم 23 سبتمبر يوماً وطنياً وإجازة رسمية. واليوم تتزين المدن باللون الأخضر والأعلام، وتُقام العروض الجوية والألعاب النارية والحفلات."]]]},
+saf:{t:"🇸🇦 يوم التأسيس — 22 فبراير",d:"ذكرى تأسيس الدولة السعودية الأولى سنة 1727",i:"يستحضر يوم التأسيس بداية الدولة السعودية قبل نحو ثلاثة قرون، وهو غير اليوم الوطني الذي يخلّد التوحيد سنة 1932.",p:[
+["القصة",["يُؤرَّخ لبداية الدولة بعام 1727م (1139هـ) حين تولى الإمام محمد بن سعود الحكم في الدرعية. وفي 27 يناير 2022 صدر أمر ملكي من الملك سلمان بجعل 22 فبراير يوماً سنوياً باسم «يوم التأسيس» وإجازة رسمية.","وفيه يتذكر السعوديون الأئمة الأوائل وصمود الدولة بعد سقوط الدرعية سنة 1818 ثم عودتها، ويرتدون الزي التراثي ويقيمون فعاليات تحكي حياة الدرعية القديمة."]]]}
+};
+const FEST=[["sy","🇸🇾 عيد التحرير السوري"],["san","🇸🇦 اليوم الوطني السعودي"],["saf","🇸🇦 يوم التأسيس"]];
+function setTab(t){tab=t;msg="";render();window.scrollTo(0,0)}
+function pickFest(k){me.fest=k;editing=null;msg="";save()}
+function festPill(){const f=FEST.find(x=>x[0]===me.fest);return `<div style="text-align:center;margin-bottom:12px"><button class="chip on" onclick="editing='fest';render()">🎊 ${f?f[1]:"الاحتفال"} · غيّر الاحتفال</button></div>`}
+function festCard(fc){const D={sy:"8 ديسمبر · ذكرى التحرير",san:"23 سبتمبر · ذكرى التوحيد",saf:"22 فبراير · ذكرى التأسيس"};return `<div class="card"><h2 class="big">🎊 أي احتفال تحتفل فيه؟</h2><div>`+FEST.map(([k,n])=>`<button class="festbtn ${me.fest===k?"on":""}" onclick="pickFest('${k}')"><span>${n}<small>${D[k]}</small></span><b class="cnt">${fc[k]||0}</b></button>`).join("")+`</div><p class="tag" style="margin:6px 0 0">القصة الكاملة في تبويب <button class="link" onclick="setTab('details')">تفاصيل</button> · <button class="link" onclick="pickFest('none')">تخطي</button></p></div>`}
+function details(){const d=DET[dsel];return `<div class="chips" style="margin-bottom:14px">`+FEST.slice(0,3).map(([k,n])=>`<button class="chip ${dsel===k?"on":""}" onclick="dsel='${k}';render();window.scrollTo(0,0)">${n}</button>`).join("")+`</div><div class="card det"><h2 style="font-size:1.3rem">${d.t}</h2><p class="tag">${d.d}</p><p>${d.i}</p></div>`+d.p.map(([h,t])=>`<div class="card det"><h3>${h}</h3>${t.map(x=>`<p>${x}</p>`).join("")}</div>`).join("")+`<p class="tag" style="text-align:center">ملخص من مصادر تاريخية وصحفية، والأرقام تقديرية وتختلف بين المصادر.</p>`}
+function sugC(){const el=$("#cq1"),box=$("#cs");if(!el||!box)return;const raw=el.value.trim(),q=nz(raw);let h="";
+ if(q){const m=Object.keys(C).filter(c=>c!=="xx"&&nz(C[c][0]).includes(q)).sort((x,y)=>nz(C[y][0]).startsWith(q)-nz(C[x][0]).startsWith(q)).slice(0,14);
+  h=m.map(c=>`<button class="chip" onclick="setCountry('${c}')">${C[c][1]} ${esc(C[c][0])}</button>`).join("");
+  if(!m.length)h=`<button class="chip" onclick="useCustom(this.dataset.n)" data-n="${esc(raw)}">➕ استخدم «${esc(raw)}»</button>`}
+ else h=`<span class="tag">اكتب أول حرف وبنقترح لك الدول…</span>`;box.innerHTML=h}
+function useCustom(n){if(!n)return;me.country="xx";me.cname=n;me.city="";more=false;editing=null;save()}
+function sugCity(){const el=$("#cq2"),box=$("#cs");if(!el||!box)return;const q=nz(el.value);
+ const all=[...new Set([...(CITIES[me.country]||[]),...votes.filter(v=>v.city&&v.country===me.country&&(me.country!=="xx"||v.cname===me.cname)).map(v=>v.city)])];
+ const m=(q?all.filter(c=>nz(c).includes(q)):all).slice(0,16);
+ box.innerHTML=m.map(c=>`<button class="chip" onclick="setCity(this.dataset.c)" data-c="${esc(c)}">${esc(c)}</button>`).join("")||(q?`<span class="tag">ما لقينا اقتراح، اكتب اسم مدينتك كامل واضغط تأكيد.</span>`:"")}
+function chkY(){const el=$("#sy"),b=$("#sv");if(!el||!b)return;const v=el.value.trim(),id=ytId(v);b.innerHTML=!v?"":id?`✅ رابط صحيح · <a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" style="color:var(--ac)">افتح الفيديو وانسخ اسمه ▶</a>`:"⚠️ الرابط غير صحيح"}
+function sugS(){const el=$("#st"),box=$("#ss");if(!el||!box)return;const q=nz(el.value);
+ box.innerHTML=q?songs.filter(x=>nz(x.title).includes(q)).slice(0,6).map(x=>`<button class="chip ${me.songs.includes(x.id)?"on":""}" onclick="pickSong('${x.id}')">🎵 ${esc(x.title)}</button>`).join(""):""}
+render();
+(async()=>{
+ const timer=setTimeout(()=>{if(!loaded){loaded=true;render()}},10000);
+ try{
+  const user=await claude.use("user");db=await claude.use("db");
+  if(user)uid=await user.id();
+  if(!db||!uid){loaded=true;clearTimeout(timer);return render()}
+  let first=true;
+  db.collection("votes").onSnapshot(s=>{
+   votes=s.docs.map(d=>({id:d.id,...d.data()}));
+   if(first){first=false;const m=votes.find(v=>v.id===uid);if(m)me={country:m.country||"",cname:m.cname||"",city:m.city||"",time:m.time||"",event:m.event||"",fest:m.fest||"",songs:Array.isArray(m.songs)?m.songs:[]}}
+   loaded=true;clearTimeout(timer);render();
+  },()=>{loaded=true;render()});
+  db.collection("events").onSnapshot(s=>{events=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
+  db.collection("songs").onSnapshot(s=>{songs=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
+ }catch(e){loaded=true;render()}
+})();
+</script>
+</body>
+</html>
